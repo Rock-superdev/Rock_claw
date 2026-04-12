@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>OpenClaw 控制面板启动</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        border-bottom: 2px solid #ff6b35;
+            padding-bottom: 10px;
+        }
+        .info {
+            background: #e8f5e9;
+            padding: 15px;
+            border-left: 4px solid #4caf50;
+            margin: 20px 0;
+        }
+        .token-box {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-family: monospace;
+            word-break: break-all;
+        }
+        .link {
+            display: block;
+            margin: 20px 0;
+        }
+        a {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 18px;
+        }
+        a:hover {
+            background: #e55a2b;
+        }
+        .copy-btn {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        .copy-btn:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🦞 OpenClaw 控制面板</h1>
+
+        <div class="info">
+            <strong>✅ 后端服务状态：</strong><br>
+            状态: <span style="color: green;">运行中</span><br>
+            地址: ws://127.0.0.1:18789<br>
+            Token: 已配置
+        </div>
+
+        <h2>🔑 Gateway Token</h2>
+        <div class="token-box">
+            ca0a94083b779a3ebb4f44f894a4913639696487cbf6eb1cf7dfeba3438fc113
+        </div>
+
+        <h2>🚀 启动控制面板</h2>
+        <div class="link">
+            <a href="http://localhost:5173/?gatewayUrl=ws://127.0.0.1:18789#token=ca0a94083b779a3ebb4f44f894a4913639696487cbf6eb1cf7dfeba3438fc113">
+                点击打开 OpenClaw 控制面板
+            </a>
+        </div>
+
+        <h2>📝 说明</h2>
+        <ul>
+            <li><strong>Gateway URL</strong>: ws://127.0.0.1:18789</li>
+            <li><strong>认证 Token</strong>: 上面显示的长字符串</li>
+            <li><strong>前端地址</strong>: http://localhost:5173/</li>
+        </ul>
+
+        <h2>🌋 火山引擎 Coding Plan 配置</h2>
+
+        <div style="background: #ffebee; border-left: 4px solid #f44336; padding: 15px; margin: 20px 0; border-radius: 4px;">
+            <strong style="color: #c62828;">⚠️ 重要提示：必须先配置后端！</strong><br>
+            前端配置仅用于界面显示，<strong>后端必须单独配置</strong>才能正常工作。<br>
+            请按照下面的步骤配置后端，然后重启服务。
+        </div>
+
+        <div class="info" style="background: #fff3e0; border-left-color: #ff9800;">
+            <strong>✅ 后端服务状态：</strong><br>
+            状态: <span style="color: green;">运行中</span><br>
+            地址: ws://127.0.0.1:18789<br>
+            健康检查: 通过<br>
+            <strong>前端配置：</strong> 已集成火山引擎配置页面
+        </div>
+
+        <h3>🚀 快速开始（3 步配置）</h3>
+
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <h4 style="margin-top: 0;">第 1 步：配置后端 API Key（必需）</h4>
+            <p style="margin-bottom: 10px;">在项目根目录下运行：</p>
+            <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px; overflow-x: auto; margin: 0;">node setup-volcengine.js your-api-key-here</pre>
+            <p style="margin-bottom: 0; font-size: 14px; color: #666;">
+                或手动编辑 <code>.env</code> 文件第 59 行，设置 <code>VOLCANO_ENGINE_API_KEY</code>
+            </p>
+        </div>
+
+        <div style="background: #e8f5e9; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <h4 style="margin-top: 0;">第 2 步：重启后端服务（必需）</h4>
+            <p style="margin-bottom: 10px;">配置后必须重启后端：</p>
+            <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px; overflow-x: auto; margin: 0;"># 停止当前服务
+taskkill /F /PID [从 netstat 获取的 PID]
+
+# 重新启动
+cd "e:/AI改变世界/【openclaw】/openclaw-main"
+set NODE_OPTIONS=--max-old-space-size=8192
+npx tsx src/entry.ts gateway run</pre>
+        </div>
+
+        <div style="background: #f3e5f5; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <h4 style="margin-top: 0;">第 3 步：前端界面配置（可选）</h4>
+            <ol style="margin-bottom: 0;">
+                <li>点击下方按钮打开控制面板</li>
+                <li>进入 <strong>"设置"</strong> → <strong>"火山引擎"</strong></li>
+                <li>输入模型名称（如：volcengine-plan/ark-code-latest）</li>
+                <li>点击"保存配置"</li>
+            </ol>
+        </div>
+
+        <h3>📖 详细配置指南</h3>
+        <p>完整配置说明请查看：<a href="./火山引擎配置指南.md" target="_blank">火山引擎配置指南.md</a></p>
+
+        <h3>🔍 配置检查</h3>
+        <p>运行检查脚本验证配置是否正确：</p>
+        <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px; overflow-x: auto; margin: 0;">node check-volcengine.js</pre>
+        <ul>
+            <li><strong>提供商</strong>: volcengine-plan</li>
+            <li><strong>Base URL</strong>: https://ark.cn-beijing.volces.com/api/coding/v3</li>
+            <li><strong>默认模型</strong>: volcengine-plan/ark-code-latest</li>
+            <li><strong>环境变量</strong>: VOLCANO_ENGINE_API_KEY</li>
+        </ul>
+        <p><strong>可用模型：</strong></p>
+        <ul style="font-size: 14px; color: #666;">
+            <li>ark-code-latest (Ark Coding Plan - 推荐)</li>
+            <li>doubao-seed-code (Doubao Seed Code)</li>
+            <li>glm-4.7 (GLM 4.7 Coding)</li>
+            <li>kimi-k2-thinking (Kimi K2 Thinking)</li>
+            <li>kimi-k2.5 (Kimi K2.5 Coding)</li>
+        </ul>
+
+        <div class="info" style="margin-top: 30px;">
+            <strong>💡 提示：</strong><br>
+            如果连接失败，请确保：<br>
+            1. 后端服务正在运行（端口 18789）<br>
+            2. 前端服务正在运行（端口 5173）<br>
+            3. Token 配置正确
+        </div>
+    </div>
+
+    <script>
+        // 复制 token 功能
+        function copyToken() {
+            const token = 'ca0a94083b779a3ebb4f44f894a4913639696487cbf6eb1cf7dfeba3438fc113';
+            navigator.clipboard.writeText(token).then(() => {
+                alert('Token 已复制到剪贴板！');
+            });
+        }
+    </script>
+</body>
+</html>

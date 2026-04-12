@@ -1,0 +1,20 @@
+npm warn Unknown project config "node-linker". This will stop working in the next major version of npm.
+[90m2026-04-11T13:48:50.924+08:00[39m [36m[gateway][39m [36mloading configuration…[39m
+[90m2026-04-11T13:48:50.967+08:00[39m [36m[gateway][39m [36mresolving authentication…[39m
+[90m2026-04-11T13:48:51.258+08:00[39m [36m[gateway][39m [36mstarting...[39m
+[90m2026-04-11T13:50:56.779+08:00[39m [36m[gateway][39m [36mstarting HTTP server...[39m
+[90m2026-04-11T13:50:56.785+08:00[39m [35m[canvas][39m [36mhost mounted at http://127.0.0.1:18789/__openclaw__/canvas/ (root C:\Users\Administrator\.openclaw\canvas)[39m
+[90m2026-04-11T13:50:56.794+08:00[39m [36m[gateway][39m [36mMCP loopback server listening on http://127.0.0.1:50013/mcp[39m
+[90m2026-04-11T13:50:57.114+08:00[39m [36m[heartbeat][39m [36mstarted[39m
+[90m2026-04-11T13:50:57.115+08:00[39m [32m[health-monitor][39m [36mstarted (interval: 300s, startup-grace: 60s, channel-connect-grace: 120s)[39m
+[90m2026-04-11T13:50:57.455+08:00[39m [36m[gateway][39m [36magent model: volcengine-custom/ark-code-latest[39m
+[90m2026-04-11T13:50:57.456+08:00[39m [36m[gateway][39m [36mready (5 plugins: acpx, browser, device-pair, phone-control, talk-voice; 126.2s)[39m
+[90m2026-04-11T13:50:57.457+08:00[39m [36m[gateway][39m [36mlog file: C:\Users\Administrator\AppData\Local\Temp\openclaw\openclaw-2026-04-11.log[39m
+[90m2026-04-11T13:50:57.459+08:00[39m [36m[gateway][39m [36mstarting channels and sidecars...[39m
+[90m2026-04-11T13:50:57.863+08:00[39m [33m[hooks][39m [36mloaded 4 internal hook handlers[39m
+[90m2026-04-11T13:50:57.866+08:00[39m [35m[plugins][39m [36membedded acpx runtime backend registered (cwd: C:\Users\Administrator\.openclaw\workspace)[39m
+2026-04-11T13:50:58.070+08:00 (node:6440) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+2026-04-11T13:50:58.096+08:00 [35m[browser][39m [36mcontrol listening on http://127.0.0.1:18791/ (auth=token)[39m
+[90m2026-04-11T13:51:06.990+08:00[39m [31m[bonjour][39m [33mwatchdog detected non-announced service; attempting re-advertise (gateway fqdn=DESKTOP-NDFD4H3 (OpenClaw)._openclaw-gw._tcp.local. host=openclaw.local. port=18789 state=probing)[39m
+[90m2026-04-11T13:51:07.026+08:00[39m [35m[plugins][39m [36membedded acpx runtime backend ready[39m
